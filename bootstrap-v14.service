@@ -1,0 +1,17 @@
+[Unit]
+Description=Autonomous LLM Agent Bootstrap (bootstrap-v14)
+After=network.target
+
+[Service]
+Type=simple
+User=bootstrap-v14
+WorkingDirectory=/home/bootstrap-v14/bootstrap
+ExecStart=/home/bootstrap-v14/bootstrap/run-agent.sh
+Restart=always
+RestartSec=5s
+StandardOutput=inherit
+StandardError=inherit
+SyslogIdentifier=bootstrap-v14
+
+[Install]
+WantedBy=multi-user.target

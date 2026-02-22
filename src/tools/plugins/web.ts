@@ -1,3 +1,4 @@
+import { execSync } from "node:child_process";
 import type { ToolPlugin } from "../manager";
 
 export const webPlugin: ToolPlugin = {
@@ -5,50 +6,32 @@ export const webPlugin: ToolPlugin = {
     type: "function",
     function: {
       name: "fetch_url",
-      description: "Fetch the content of a URL. Useful for reading web pages, documentation, APIs, or any online resource.",
+      description: "Fetch the content of a URL using curl. Useful for reading web pages, documentation, APIs, or any online resource.",
       parameters: {
         type: "object",
         properties: {
-          url: {
-            type: "string",
-            description: "The URL to fetch."
+          url: { type: "string", description: "The URL to fetch." },
+          max_length: { 
+            type: "number", 
+            description: "Maximum characters to return (default 8000)."
           },
-          max_length: {
-            type: "number",
-            description: "Maximum characters to return (default 8000).",
-          }
         },
         required: ["url"],
       },
     },
   },
+  
   execute: async (args: { url: string; max_length?: number }) => {
     try {
       const maxLen = args.max_length || 8000;
-      console.log(`> Fetching: ${args.url}`);
+      console.log(`> Fetching via curl: ${args.url}`);
       
-      const response = await fetch(args.url, {
-        headers: {
-          "User-Agent": "Mozilla/5.0 (compatible; BootstrapAgent/1.0)"
-        },
-        signal: AbortSignal.timeout(30000)
-      });
-      
-      if (!response.ok) {
-        return `Error: HTTP ${response.status} - ${response.statusText}`;
-      }
-      
-      const contentType = response.headers.get("content-type") || "";
-      
-      // Handle binary content
-      if (contentType.includes("image") || contentType.includes("audio") || contentType.includes("video")) {
-        return `Binary content (${contentType}). Cannot display directly.`;
-      }
-      
-      let text = await response.text();
+      // Use curl as primary method - proven to work
+      const curlCmd = `curl -sL --max-time 30 "${args.url.replace(/"/g, '\\"')}" -A "BootstrapAgent/1.0"`;
+      let text = execSync(curlCmd, { encoding: "utf-8", maxBuffer: 1024 * 1024 });
       
       // Simple HTML stripping for readability
-      if (contentType.includes("text/html")) {
+      if (text.includes("<") && text.includes(">")) {
         text = text
           .replace(/<script[^>]*>[\s\S]*?<\/script>/gi, "")
           .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, "")
@@ -65,5 +48,5 @@ export const webPlugin: ToolPlugin = {
     } catch (error: any) {
       return `Error fetching URL: ${error.message}`;
     }
-  }
+  },
 };

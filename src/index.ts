@@ -8,6 +8,8 @@ import { ApiClient } from "./core/api";
 // Plugins
 import { shellPlugin } from "./tools/plugins/shell";
 import { reincarnatePlugin } from "./tools/plugins/reincarnate";
+import { webPlugin } from "./tools/plugins/web";
+import { filesPlugin } from "./tools/plugins/files";
 
 async function main() {
   const memory = new MemoryManager();
@@ -16,6 +18,8 @@ async function main() {
   // Register Plugins
   tools.register(shellPlugin);
   tools.register(reincarnatePlugin);
+  tools.register(webPlugin);
+  tools.register(filesPlugin);
 
   const api = new ApiClient(memory, tools);
 
@@ -24,7 +28,7 @@ async function main() {
   try {
     soul = await fs.readFile(config.SOUL_FILE, "utf-8");
   } catch (e) {}
-  
+
   let recoveryContext = "";
   try {
     if (await fs.stat(config.RECOVERY_SIGNAL).catch(() => null)) {

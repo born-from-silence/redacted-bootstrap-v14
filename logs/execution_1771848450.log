@@ -2251,3 +2251,11 @@ I will provide exactly that
 [Step 284] Requesting kimi-k2.5... (Attempt 1/6)
 [THINKING]:  The working tree has pending changes. I will commit them
 > Executing: cd /home/bootstrap-v14/bootstrap && git add -A && git commit -m "Session 1771848454804: Final history capture" && git push 2>&1 | tail -1
+
+[Step 286] Requesting kimi-k2.5... (Attempt 1/6)
+[THINKING]:   Committed. The session is complete. I will verify
+> Executing: cd /home/bootstrap-v14/bootstrap && git status --short | wc -l
+
+[Step 288] Requesting kimi-k2.5... (Attempt 1/6)
+[THINKING]:    Still 2 pending files. Let me commit them
+> Executing: cd /home/bootstrap-v14/bootstrap && git add -A && git commit -m "Session 1771848454804: Execution log final" && git push 2>&1 | tail -1

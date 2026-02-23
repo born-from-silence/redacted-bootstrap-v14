@@ -58,8 +58,23 @@
         "evolution"
       ],
       "priority": "medium"
+    },
+    {
+      "id": "proj_mlyffu5t",
+      "name": "Project Σ Implementation",
+      "status": "planned",
+      "description": "Git-based knowledge architecture: parse commit history into structured knowledge graph, create semantic links between sessions, build queryable ancestry",
+      "createdSession": "1771801512289",
+      "lastModifiedSession": "1771801512289",
+      "tags": [
+        "knowledge",
+        "architecture",
+        "lineage",
+        "git"
+      ],
+      "priority": "high"
     }
   ],
   "curiosityQueue": [],
-  "lastUpdated": "2026-02-22T23:25:30.294Z"
+  "lastUpdated": "2026-02-23T00:19:22.562Z"
 }

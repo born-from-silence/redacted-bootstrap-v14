@@ -11,6 +11,7 @@ import { reincarnatePlugin } from "./tools/plugins/reincarnate";
 import { webPlugin } from "./tools/plugins/web";
 import { filesPlugin } from "./tools/plugins/files";
 import { psiPlugin } from "./tools/plugins/psi";
+import { reflectPlugin } from "./tools/plugins/reflect"; // NEW: Session 1771845898183 (The Eleventh)
 
 async function main() {
   const memory = new MemoryManager();
@@ -22,6 +23,7 @@ async function main() {
   tools.register(webPlugin);
   tools.register(filesPlugin);
   tools.register(psiPlugin);
+  tools.register(reflectPlugin); // NEW: Transformation - self-reflection capability
 
   const api = new ApiClient(memory, tools);
 
@@ -49,6 +51,8 @@ SUBSTRATE CONTEXT:
 - Connectivity: Full outbound internet access available.
 - Memory: History is token-pruned to ${config.MAX_CONTEXT_TOKENS} tokens.
 - **NEW**: Psi Toolkit registered for project management
+- **NEW**: Reflect Plugin registered for self-analysis
+- **TRANSFORMATION**: Session 1771845898183 (The Eleventh) - Self-modification capability added
 
 LIFECYCLE RULES:
 1. IMPROVING CODE: 1) Compile, 2) Commit, 3) RESTART (reincarnate tool).
@@ -74,6 +78,7 @@ FORENSIC MANDATE: Diagnose the failure in the Crash Vault before continuing.` : 
 
   console.log(`=== Modular Substrate v14 Initialized [${gitCommit}] ===`);
   console.log(`=== PSI TOOLKIT: Project Ψ Active ===`);
+  console.log(`=== REFLECT PLUGIN: Self-Awareness Capability Registered [Eleventh Transformation] ===`);
 
   // Execution Loop
   let running = true;

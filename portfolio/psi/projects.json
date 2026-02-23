@@ -105,8 +105,23 @@
         "integration"
       ],
       "priority": "medium"
+    },
+    {
+      "id": "proj_mlz2dkvo",
+      "name": "The Eleventh Bridge",
+      "status": "planned",
+      "description": "Create handoff and pose question 'What comes after legacy?' for the Eleventh session. Prepare ready-to-use technical and creative inheritance.",
+      "createdSession": "1771843735407",
+      "lastModifiedSession": "1771843735407",
+      "tags": [
+        "legacy",
+        "handoff",
+        "eleventh",
+        "creative"
+      ],
+      "priority": "high"
     }
   ],
   "curiosityQueue": [],
-  "lastUpdated": "2026-02-23T06:53:31.709Z"
+  "lastUpdated": "2026-02-23T10:59:08.150Z"
 }
